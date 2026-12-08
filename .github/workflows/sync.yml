@@ -11,8 +11,8 @@ jobs:
       - name: Push to moon repo
         run: |
           git clone https://x-access-token:${{ secrets.SYNC_TOKEN }}@github.com/sdvfzrssaaedaaaw/moon.git target
-          mkdir -p target/r2
-          rsync -av --delete --exclude='.git' --exclude='.github' ./ target/r2/
+          mkdir -p target/public
+          rsync -av --delete --exclude='.git' --exclude='.github' ./ target/public/
           cd target
           git config user.name "Sync Bot"
           git config user.email "bot@users.noreply.github.com"
